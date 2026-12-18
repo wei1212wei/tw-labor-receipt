@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="NJHihOPoxhMgjlM20nKs-5L0byli69e051ekLOflWjM" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 台灣勞務報酬單（勞報單）免費線上產生器 PDF｜自動算扣繳＋身分證本機加浮水印</title>
+  <title>台灣勞務報酬單（勞報單）免費 PDF 產生器｜依給付日期試算扣繳與健保補充保費</title>
   <meta name="description" content="100% 瀏覽器本機運作、免登入、資料不上傳伺服器的台灣勞務報酬單（勞報單）免費 PDF 產生器。自動計算 9A/9B/50 代扣所得稅與二代健保 2.11%，內建身分證影本本機自動加『僅供請款報稅使用』防盜浮水印，一鍵輸出 A4 PDF。" />
   <link rel="canonical" href="https://wei1212wei.github.io/tw-labor-receipt/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
-  <meta property="og:title" content="2026 台灣勞務報酬單（勞報單）免費線上產生器 PDF｜本機自動加身分證浮水印" />
-  <meta property="og:description" content="免註冊、身分證與銀行帳號 100% 不上傳雲端。自動算 10% 代扣稅與二代健保，內建身分證防盜浮水印，一鍵印出標準 A4 勞報單 PDF。" />
+  <meta property="og:title" content="台灣勞務報酬單免費線上產生器｜本機自動加身分證浮水印" />
+  <meta property="og:description" content="依給付日期與所得類別試算所得稅和健保補充保費。免登入，個人資料在本機處理。" />
   <meta property="og:url" content="https://wei1212wei.github.io/tw-labor-receipt/" />
   <script type="application/ld+json">
   {
@@ -42,7 +42,11 @@
     .controls h2 { margin:6px 0 2px; font-size:13.5px; color:#fde68a; letter-spacing:.03em; }
     .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
     label.f { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
-    input, select { background:#090e1c; border:1px solid var(--border); color:#fff; border-radius:7px; padding:7px 9px; font-size:13px; font-family:inherit; width:100%; }
+    input, select { min-width:0; background:#090e1c; border:1px solid var(--border); color:#fff; border-radius:7px; padding:7px 9px; font-size:13px; font-family:inherit; width:100%; }
+    .controls, .row2, label.f { min-width:0; }
+    .privacy-box a { color:inherit; text-underline-offset:2px; }
+    @media(max-width:480px) { .row2 {grid-template-columns:1fr;} }
+    @media screen and (max-width:700px) { .layout {grid-template-columns:minmax(0,1fr);}.paper {padding:14px;overflow-x:auto;}.doc-title {font-size:18px;} }
     .chk { display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:#dbeafe; cursor:pointer; }
     .chk input { width:auto; margin-top:3px; flex:0 0 auto; }
     .privacy-box { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); border-radius:10px; padding:10px 12px; font-size:12px; color:#d1fae5; }
@@ -78,7 +82,7 @@
     <div class="brand">📄 台灣勞務報酬單 PDF 產生器 <span class="badge">100% 本機運作・個資絕不上傳</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a href="https://wei1212wei.github.io/tw-freelance-calc/" target="_blank" rel="noopener" class="btn btn-ghost">🧮 反推報價計算機</a>
-      <a href="https://famous-selkie-e25bf2.netlify.app" target="_blank" rel="noopener" class="btn btn-ghost">🧾 雙語 PDF 報價單</a>
+      <a href="https://wei1212wei.github.io/invoicelocal/" target="_blank" rel="noopener" class="btn btn-ghost">🧾 雙語 PDF 報價單</a>
       <button id="btn-print" class="btn btn-primary" type="button">🖨️ 儲存／列印 A4 PDF</button>
     </div>
   </header>
@@ -96,25 +100,32 @@
       </div>
       <div class="row2">
         <label class="f">勞務內容／專案名稱 <input id="f-desc" type="text" value="品牌網站前端開發與切版專案" /></label>
-        <label class="f">填單／領款日期 <input id="f-date" type="date" /></label>
+        <label class="f">實際給付日期 <input id="f-date" type="date" required min="2025-01-01" max="2027-12-31" /></label>
       </div>
 
       <h2>2. 金額與稅務自動試算</h2>
       <div class="row2">
-        <label class="f">勞務報酬總額（NT$） <input id="f-gross" type="number" min="0" step="500" value="30000" /></label>
+        <label class="f">勞務報酬總額（NT$） <input id="f-gross" type="number" min="0" max="999999999999" step="1" required value="30000" /></label>
         <label class="f">所得類別代號
           <select id="f-code">
-            <option value="9A">9A 執行業務（10% / ≥20,010）</option>
-            <option value="9B">9B 稿費演講（10% / ≥20,010）</option>
-            <option value="50">50 兼職薪資（5% / ≥40,020）</option>
+            <option value="9A">9A 執行業務（10%）</option>
+            <option value="9B">9B 稿費、講演等（10%）</option>
+            <option value="50">50 兼職薪資（5%）</option>
           </select>
         </label>
       </div>
       <label class="chk">
         <input id="f-union" type="checkbox" />
-        <span>已投保<strong>職業工會</strong>並檢附在保證明（免扣 2.11% 二代健保補充保費）</span>
+        <span>給付當日符合本筆健保補充保費免扣資格，並有證明（如本人透過職業工會以第二類身分投保）</span>
       </label>
-
+      <div class="privacy-box">
+        <div id="rule-info" role="status"></div>
+        <details><summary>適用條件與官方資料</summary>
+          適用於境內居住者，單筆新台幣給付。兼職薪資限非所屬投保單位給付，不適用本職的每月薪資。
+          如有特殊身分，請先確認免扣資格。免預扣仍須依規定申報。<br />
+          <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/a7BB6R9" target="_blank" rel="noopener">執行業務</a> · <a href="https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/individual-income-tax/withheld-rule/rule/NM11BZY" target="_blank" rel="noopener">兼職薪資</a> · <a href="https://www.dot.gov.tw/singlehtml/ch_313?cntId=e0b58bf8365b46069b38672f16e99d41" target="_blank" rel="noopener">116 年扣繳表</a> · <a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016/post" target="_blank" rel="noopener">最低工資</a> · <a href="https://www.nhi.gov.tw/ch/cp-3283-34642-2589-1.html" target="_blank" rel="noopener">補充保費</a>
+        </details>
+      </div>
       <h2>3. 領款人（個人接案者）資訊</h2>
       <div class="row2">
         <label class="f">領款人姓名 <input id="f-name" type="text" placeholder="王小明" /></label>
@@ -183,7 +194,7 @@
           </tr>
           <tr>
             <th>二代健保補充保費</th><td class="num" id="p-nhi">NT$633</td>
-            <th>職業工會免扣</th><td id="p-union">否（一般個人）</td>
+            <th>符合免扣資格</th><td id="p-union">否</td>
           </tr>
           <tr>
             <th>實付淨額（新台幣）</th><td colspan="3" class="num net-cell" id="p-net">NT$26,367</td>
@@ -211,18 +222,18 @@
         </div>
 
         <div class="footnote">
-          ※ 本勞報單由純本機前端工具產出（不留浮水印廣告），稅額與二代健保依 2026 台灣實務起扣標準自動試算，實際扣繳仍以付款單位會計規定與國稅局公告為準。
+          <span id="p-note">本單依給付日期、所得類別與免扣資格試算。實際扣繳依主管機關規定辦理。</span>
         </div>
       </div>
     </section>
   </main>
 
   <script type="module">
-    import { calcLaborReceipt } from "./receipt-calc.js";
+    import { calcLaborReceipt, taiwanDate } from "./receipt-calc.js?v=4ba4ee75";
 
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => "NT$" + Math.round(n).toLocaleString("zh-TW");
-    const today = new Date().toISOString().slice(0, 10);
+    const today = taiwanDate();
     $("f-date").value = today;
 
     let frontFile = null;
@@ -272,7 +283,7 @@
     function render() {
       $("p-company").textContent = $("f-company").value || "—";
       $("p-taxid").textContent = $("f-taxid").value || "—";
-      $("p-date").textContent = $("f-date").value || today;
+      $("p-date").textContent = $("f-date").value || "未填給付日期";
       $("p-name").textContent = $("f-name").value || "";
       $("p-idno").textContent = $("f-idno").value || "";
       $("p-addr").textContent = $("f-addr").value || "";
@@ -281,17 +292,31 @@
       $("p-bank").textContent = $("f-bank").value || "";
       $("p-acct").textContent = $("f-acct").value || "";
 
+      const validDate = $("f-date").validity.valid;
+      const validAmount = $("f-gross").validity.valid;
+      $("btn-print").disabled = !validDate || !validAmount;
+      if (!validDate || !validAmount) {
+        const problem = !validDate ? "請選擇 2025 至 2027 年的實際給付日期。" : "請輸入 0 至 999,999,999,999 的整數金額。";
+        $("rule-info").textContent = problem;
+        $("p-note").textContent = "未完成試算。" + problem;
+        for (const key of ["rule", "gross", "tax", "nhi", "union", "net"]) $("p-" + key).textContent = "—";
+        return;
+      }
       const res = calcLaborReceipt({
+        paymentYear: Number($("f-date").value.slice(0, 4)),
         grossAmount: $("f-gross").value,
         incomeCode: $("f-code").value,
         hasUnionExemption: $("f-union").checked
       });
 
       $("p-rule").textContent = res.ruleLabel;
+      const rate = res.taxRate * 100;
+      $("rule-info").textContent = `${res.paymentYear} 年單次給付達 ${fmt(res.taxThreshold)}，按全額預扣 ${rate}%。健保補充保費自 ${fmt(res.nhiThreshold)} 起按 2.11% 計收，單次計費金額上限 1,000 萬元。`;
+      $("p-note").textContent = `依 ${res.paymentYear} 年境內居住者單次給付試算。所得稅起扣點 ${fmt(res.taxThreshold)}（${rate}%），健保補充保費起扣點 ${fmt(res.nhiThreshold)}（2.11%）。實際扣繳依主管機關規定辦理。`;
       $("p-gross").textContent = fmt(res.gross);
       $("p-tax").textContent = fmt(res.taxWithheld);
       $("p-nhi").textContent = fmt(res.nhiWithheld);
-      $("p-union").textContent = $("f-union").checked ? "是（檢附職業工會證明免扣）" : "否（一般個人）";
+      $("p-union").textContent = $("f-union").checked ? "是（檢附健保免扣證明）" : "否";
       $("p-net").textContent = fmt(res.netPaid);
     }
 
